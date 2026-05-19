@@ -152,10 +152,6 @@ ignore2.pos = {x: width/2 + 100, y: 50};
   
 }
 
-function showScreen4(){
-
-  
-}
 
 
 
