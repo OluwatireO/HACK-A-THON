@@ -1,0 +1,164 @@
+let startButton;
+let infoButton;
+let computerScreen;
+let corrupt = 0;
+let corruptCounter;
+let respond1;
+let ignore1;
+let point = 0;
+let respond2;
+let ignore2;
+
+/* SETUP RUNS ONCE */
+function setup() {
+
+  createCanvas(600,400);
+  textFont('Courier New');
+  textAlign();
+
+  //START SCREEN
+  background('lightblue');
+  textSize(50);
+  text("CYBER OPTS", width/2-170, height/2-100);
+  noStroke();
+
+  // START BUTTON
+  startButton = new Sprite(width/2,height/2);
+  startButton.width = 120;
+  startButton.height = 50;
+  startButton.collider = 'k';
+  startButton.textSize = 15;
+  startButton.text = 'START GAME';
+  //CHANGE COLOR
+  startButton.fill = '#7eaef5';
+
+  infoButton = new Sprite(width/2, height/2 + 100);
+  infoButton.width = 120;
+  infoButton.height = 50;
+  infoButton.collider = 'k';
+  infoButton.textSize = 15;
+  infoButton.text = 'INFO';
+  infoButton.fill = '#7eaef5';
+
+  computerScreen = new Sprite(1000,1000);
+  computerScreen.width = width-50;
+  computerScreen.height = height-50;
+  computerScreen.collider = 'k';
+
+  courrptCounter = new Sprite(1000,1000);
+  courrptCounter.width = 120;
+  courrptCounter.height = 50;
+  courrptCounter.collider = 'k';
+  courrptCounter.textSize = 10;
+  courrptCounter.text = courrpt + '% Courrpt';
+
+  respond1 = new Sprite(1000,1000);
+  respond1.width = 120;
+  respond1.height = 50;
+  respond1.collider = 'k';
+  respond1.textSize = 10;
+  respond1.textAlign(CENTER);
+  respond1.text("respond");
+
+  ignore1 = new Sprite(1000,1000);
+  ignore1.width = 120;
+  ignore1.height = 50;
+  ignore1.collider = 'k';
+  ignore1.textSize = 10;
+  ignore1.textAlign(CENTER);
+  ignore1.text("ignore"); 
+
+respond2 = new Sprite(1000,1000);
+  respond2.width = 120;
+  respond2.height = 50;
+  respond2.collider = 'k';
+  respond2.textSize = 10;
+  respond2.textAlign(CENTER);
+  respond2.text("respond");
+
+  ignore2 = new Sprite(1000,1000);
+  ignore2.width = 120;
+  ignore2.height = 50;
+  ignore2.collider = 'k';
+  ignore2.textSize = 10;
+  ignore2.textAlign(CENTER);
+  ignore2.text("ignore"); 
+  
+}
+
+function draw (){
+
+ if (startButton.mouse.presses()){
+   showScreen1();
+ }
+
+if(infoButton.mouse.presses()){
+  showScreen2();
+}
+
+if(respond1.mouse.presses()){
+courrpt = courrpt + 10;
+showScreen3();  
+}
+
+if(ignore1.mouse.presses()){
+showScreen3();
+score = score + 5;
+}
+
+if(respond2.mouse.presses()){
+score = score + 5;
+showScreen4();
+}
+
+if(ignore2.mouse.presses()){
+  showScreen4();
+}
+
+
+  
+}
+
+function showScreen1(){
+startButton.pos = {x: 1000, y: 1000};
+infoButton.pos = {x: 1000, y: 1000};
+background(0);
+computerScreen.pos = {x: width/2, y: height/2};
+textSize(13);
+text("WELL FARGO BANK\nHello! For your safety, we have decided to block this account.\n Please contact: 300-604-9925 or click the link below\nto unblock your account", width/2, height/2 -100);
+
+respond1.pos = {x: width/2 - 100, y: 50};
+ignore1.pos = {x: width/2 + 100, y: 50};
+
+}
+
+function showScreen2(){
+//INCOMPLETE
+startButton.pos = {x: 1000, y: 1000};
+infoButton.pos = {x: 1000, y: 1000};
+textSize(15);
+text("This game was made by Oluwatire and GAME DEV CLUB");  
+}
+
+function showScreen3(){
+
+respond1.pos = {x: 1000, y: 1000};
+ignore1.pos = {x: 1000, y: 1000};
+
+text("Hello! My name is Emma, I work at SAFEWAY\n. I wanted to reach out to you, so I can schedule a day for\nyour interview", width/2, height/2 -100);
+
+respond2.pos = {x: width/2 - 100, y: 50};
+ignore2.pos = {x: width/2 + 100, y: 50};
+  
+}
+
+function showScreen4(){
+
+  
+}
+
+
+
+
+
+
